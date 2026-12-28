@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 192" role="img" aria-label="기뻐하는 날다람쥐"><path d="M128 164C176 176 200 140 194 96C189 62 196 40 178 18C150 26 144 58 154 84C164 112 158 136 126 140Z" fill="#B98C72" stroke="#5A4038" stroke-width="4" stroke-linejoin="round"/>
+<path d="M176 36C162 52 162 70 170 90C178 112 176 134 160 148" fill="none" stroke="#E2BA9B" stroke-width="9" stroke-linecap="round"/>
+<path d="M62 112C44 108 28 102 14 94C24 116 24 140 14 162C34 152 56 156 74 168ZM138 112C156 108 172 102 186 94C176 116 176 140 186 162C166 152 144 156 126 168Z" fill="#E2BA9B" stroke="#5A4038" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="100" cy="136" rx="36" ry="40" fill="#B98C72" stroke="#5A4038" stroke-width="4"/>
+<ellipse cx="100" cy="142" rx="23" ry="28" fill="#FFF2E0"/>
+<g fill="#FFF2E0" stroke="#5A4038" stroke-width="4"><circle cx="16" cy="95" r="8"/><circle cx="184" cy="95" r="8"/><ellipse cx="80" cy="173" rx="12" ry="8"/><ellipse cx="120" cy="173" rx="12" ry="8"/></g>
+<g fill="#B98C72" stroke="#5A4038" stroke-width="4" stroke-linejoin="round"><path d="M56 52C42 34 46 18 54 14C68 16 78 26 80 36ZM144 52C158 34 154 18 146 14C132 16 122 26 120 36Z"/></g>
+<g fill="#FF9F93"><path d="M57 40C51 31 52 25 56 23C63 25 68 30 70 35ZM143 40C149 31 148 25 144 23C137 25 132 30 130 35Z"/></g>
+<path d="M100 28C132 28 162 52 162 80C162 108 132 118 100 118C68 118 38 108 38 80C38 52 68 28 100 28Z" fill="#B98C72" stroke="#5A4038" stroke-width="4"/>
+<path d="M40 86C52 82 66 66 80 58C90 54 96 66 100 66C104 66 110 54 120 58C134 66 148 82 160 86C154 108 130 116 100 116C70 116 46 108 40 86Z" fill="#FFF2E0"/>
+<path d="M100 31C95 38 96 52 100 60C104 52 105 38 100 31Z" fill="#8A6250"/>
+<g fill="#FF9F93" opacity=".75"><ellipse cx="59" cy="92" rx="9" ry="6"/><ellipse cx="141" cy="92" rx="9" ry="6"/></g>
+<ellipse cx="100" cy="86" rx="5" ry="3.5" fill="#5A4038"/><path d="M70 76q9-13 18 0M112 76q9-13 18 0" fill="none" stroke="#5A4038" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 92q11 18 22 0z" fill="#E8756B" stroke="#5A4038" stroke-width="4" stroke-linejoin="round"/><path d="M22 32v18M13 41h18M108 6v12M102 12h12" stroke="#F2B21B" stroke-width="5" stroke-linecap="round"/></svg>

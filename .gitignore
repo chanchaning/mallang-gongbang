@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/ffmpeg/
+public/pdfjs/
+public/licenses/

@@ -1,0 +1,222 @@
+[
+ {
+  "id": "video-to-gif",
+  "category": "gif",
+  "name": "동영상을 GIF로",
+  "desc": "원하는 구간을 움직이는 그림으로",
+  "keywords": "움짤 변환 영상 구간",
+  "icon": "film",
+  "accept": "MP4, WebM, MOV",
+  "action": "GIF 만들기"
+ },
+ {
+  "id": "gif-maker",
+  "category": "gif",
+  "name": "이미지로 GIF 만들기",
+  "desc": "사진 여러 장을 순서대로 이어서",
+  "keywords": "움짤 사진 순서 속도 합치기",
+  "icon": "images",
+  "accept": "PNG, JPG, WebP",
+  "action": "GIF 만들기"
+ },
+ {
+  "id": "gif-edit",
+  "category": "gif",
+  "name": "GIF 편집",
+  "desc": "크기, 자르기, 속도, 거꾸로, 자막",
+  "keywords": "크기 자르기 속도 거꾸로 자막 글자 움짤",
+  "icon": "wand-sparkles",
+  "accept": "GIF",
+  "action": "GIF 저장하기"
+ },
+ {
+  "id": "gif-optimize",
+  "category": "gif",
+  "name": "GIF 용량 줄이기",
+  "desc": "화질은 살피고 용량은 가볍게",
+  "keywords": "압축 용량 움짤",
+  "icon": "minimize-2",
+  "accept": "GIF",
+  "action": "용량 줄이기"
+ },
+ {
+  "id": "gif-to-mp4",
+  "category": "gif",
+  "name": "GIF를 MP4로",
+  "desc": "움짤을 동영상 파일로",
+  "keywords": "변환 움짤 영상",
+  "icon": "file-video",
+  "accept": "GIF",
+  "action": "MP4로 바꾸기"
+ },
+ {
+  "id": "image-resize",
+  "category": "image",
+  "name": "이미지 크기 조절",
+  "desc": "가로, 세로를 원하는 만큼",
+  "keywords": "리사이즈 크기 사진",
+  "icon": "scaling",
+  "accept": "PNG, JPG, WebP",
+  "action": "크기 바꾸기"
+ },
+ {
+  "id": "image-crop",
+  "category": "image",
+  "name": "이미지 자르기",
+  "desc": "필요한 부분만 남기기",
+  "keywords": "자르기 크롭 사진",
+  "icon": "crop",
+  "accept": "PNG, JPG, WebP",
+  "action": "자르기"
+ },
+ {
+  "id": "image-convert",
+  "category": "image",
+  "name": "이미지 형식 변환",
+  "desc": "PNG, JPG, WebP로 바꾸기",
+  "keywords": "변환 확장자 png jpg webp 사진",
+  "icon": "arrow-right-left",
+  "accept": "PNG, JPG, WebP",
+  "action": "형식 바꾸기"
+ },
+ {
+  "id": "video-trim",
+  "category": "video",
+  "name": "동영상 구간 자르기",
+  "desc": "앞뒤를 덜어 내고 원하는 부분만",
+  "keywords": "자르기 컷 편집 길이 영상",
+  "icon": "scissors",
+  "accept": "MP4, WebM, MOV",
+  "action": "구간 자르기"
+ },
+ {
+  "id": "video-crop",
+  "category": "video",
+  "name": "동영상 화면 자르기",
+  "desc": "보이는 화면의 일부만",
+  "keywords": "자르기 크롭 비율 영상",
+  "icon": "crop",
+  "accept": "MP4, WebM, MOV",
+  "action": "화면 자르기"
+ },
+ {
+  "id": "video-compress",
+  "category": "video",
+  "name": "동영상 용량 줄이기",
+  "desc": "보내기 좋은 크기로",
+  "keywords": "압축 용량 영상",
+  "icon": "minimize-2",
+  "accept": "MP4, WebM, MOV",
+  "action": "용량 줄이기"
+ },
+ {
+  "id": "video-convert",
+  "category": "video",
+  "name": "동영상 형식 변환",
+  "desc": "MP4와 WebM 사이에서",
+  "keywords": "변환 확장자 mp4 webm mov 영상",
+  "icon": "arrow-right-left",
+  "accept": "MP4, WebM, MOV",
+  "action": "형식 바꾸기"
+ },
+ {
+  "id": "video-audio",
+  "category": "video",
+  "name": "동영상에서 소리 뽑기",
+  "desc": "영상 속 소리를 음성 파일로",
+  "keywords": "추출 음원 mp3 wav 영상",
+  "icon": "music",
+  "accept": "MP4, WebM, MOV",
+  "action": "소리 뽑기"
+ },
+ {
+  "id": "audio-trim",
+  "category": "audio",
+  "name": "음성 자르기",
+  "desc": "원하는 구간만 남기기",
+  "keywords": "자르기 컷 구간 벨소리 mp3",
+  "icon": "scissors",
+  "accept": "MP3, WAV, M4A, OGG",
+  "action": "음성 자르기"
+ },
+ {
+  "id": "audio-join",
+  "category": "audio",
+  "name": "음성 이어 붙이기",
+  "desc": "여러 파일을 하나로",
+  "keywords": "합치기 연결 mp3",
+  "icon": "link",
+  "accept": "MP3, WAV, M4A, OGG",
+  "action": "이어 붙이기"
+ },
+ {
+  "id": "audio-volume",
+  "category": "audio",
+  "name": "음량 조절",
+  "desc": "소리를 더 크게, 더 작게",
+  "keywords": "볼륨 소리 크기 mp3",
+  "icon": "volume-2",
+  "accept": "MP3, WAV, M4A, OGG",
+  "action": "음량 바꾸기"
+ },
+ {
+  "id": "audio-convert",
+  "category": "audio",
+  "name": "음성 형식 변환",
+  "desc": "MP3와 WAV로 바꾸기",
+  "keywords": "변환 확장자 mp3 wav m4a ogg",
+  "icon": "arrow-right-left",
+  "accept": "MP3, WAV, M4A, OGG",
+  "action": "형식 바꾸기"
+ },
+ {
+  "id": "pdf-merge",
+  "category": "pdf",
+  "name": "PDF 합치기",
+  "desc": "여러 PDF를 한 파일로",
+  "keywords": "병합 이어 붙이기 문서",
+  "icon": "files",
+  "accept": "PDF",
+  "action": "합치기"
+ },
+ {
+  "id": "pdf-split",
+  "category": "pdf",
+  "name": "PDF 나누기",
+  "desc": "한 장씩, 또는 원하는 범위로",
+  "keywords": "분할 자르기 추출 문서",
+  "icon": "split",
+  "accept": "PDF",
+  "action": "나누기"
+ },
+ {
+  "id": "pdf-pages",
+  "category": "pdf",
+  "name": "PDF 페이지 정리",
+  "desc": "순서 바꾸기, 돌리기, 지우기",
+  "keywords": "순서 회전 삭제 페이지 문서",
+  "icon": "layout-grid",
+  "accept": "PDF",
+  "action": "PDF 저장하기"
+ },
+ {
+  "id": "image-to-pdf",
+  "category": "pdf",
+  "name": "이미지를 PDF로",
+  "desc": "사진을 한 장에 한 쪽씩",
+  "keywords": "변환 사진 jpg png 문서",
+  "icon": "file-image",
+  "accept": "PNG, JPG, WebP",
+  "action": "PDF 만들기"
+ },
+ {
+  "id": "pdf-to-image",
+  "category": "pdf",
+  "name": "PDF를 이미지로",
+  "desc": "모든 쪽을 그림 파일로",
+  "keywords": "변환 사진 jpg png 문서",
+  "icon": "image-down",
+  "accept": "PDF",
+  "action": "이미지로 바꾸기"
+ }
+]
