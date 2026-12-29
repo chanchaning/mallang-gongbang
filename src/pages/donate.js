@@ -1,3 +1,4 @@
+import { tr, LANG } from '../lib/i18n.js';
 import qr from '../donate-qr.png';
 import { h, mascot } from '../lib/dom.js';
 
@@ -17,25 +18,26 @@ function contact() {
     const copy = h('button', { type: 'button', class: 'btn ghost small', onclick: async () => {
       try {
         await navigator.clipboard.writeText(address);
-        copy.textContent = '복사했어요';
+        copy.textContent = tr('복사했어요');
       } catch {
         getSelection().selectAllChildren(text);
-        copy.textContent = '길게 눌러 복사해 주세요';
+        copy.textContent = tr('길게 눌러 복사해 주세요');
       }
-    } }, '주소 복사');
-    panel.replaceChildren(text, copy, h('a', { class: 'btn ghost small', href: `mailto:${address}?subject=${encodeURIComponent('말랑공방 문의')}` }, '메일 쓰기'));
-  } }, '문의하기');
+    } }, tr('주소 복사'));
+    panel.replaceChildren(text, copy, h('a', { class: 'btn ghost small', href: `mailto:${address}?subject=${encodeURIComponent(tr('말랑공방 문의'))}` }, tr('메일 쓰기')));
+  } }, tr('문의하기'));
   return h('div', { class: 'contact' }, button, panel);
 }
 
 /** 모든 화면 아래에 나오는 후원과 문의 안내 */
-export const donateBox = () => h('section', { class: 'wrap donate-wrap', 'aria-label': '후원과 문의' }, h('div', { class: 'box donate' },
+export const donateBox = () => h('section', { class: 'wrap donate-wrap', 'aria-label': tr('후원과 문의') }, h('div', { class: 'box donate' },
   mascot('done'),
   h('div', { class: 'donate-text' },
-    h('h2', {}, '사용이 맘에 드셨다면 후원해주세요!'),
-    h('p', {}, '더 많은 기능을 만들어드릴게요.'),
-    h('p', { class: 'donate-by' }, '개발자 찬찬잉'),
+    h('h2', {}, tr('사용이 맘에 드셨다면 후원해주세요!')),
+    h('p', {}, tr('더 많은 기능을 만들어드릴게요.')),
+    h('p', { class: 'donate-by' }, tr('개발자 찬찬잉')),
     // 휴대폰에서는 자기 화면의 QR 을 찍을 수 없어 버튼을 보여 준다.
-    h('a', { class: 'btn donate-pay', href: PAY, target: '_blank', rel: 'noopener' }, '카카오페이로 후원하기'),
+    LANG === 'ko' ? h('a', { class: 'btn donate-pay', href: PAY, target: '_blank', rel: 'noopener' }, tr('카카오페이로 후원하기')) : null,
     contact()),
-  h('figure', {}, h('img', { src: qr, alt: '카카오페이 후원 QR 코드', width: 540, height: 540, loading: 'lazy' }))));
+  // 카카오페이는 해외에서 쓰기 어려워 한국어 화면에만 둔다.
+  LANG === 'ko' ? h('figure', {}, h('img', { src: qr, alt: tr('카카오페이 후원 QR 코드'), width: 540, height: 540, loading: 'lazy' })) : null));

@@ -9,7 +9,7 @@ for (const f of ['ffmpeg-core.js', 'ffmpeg-core.wasm']) cpSync(nm('@ffmpeg/core/
 for (const d of ['cmaps', 'standard_fonts']) cpSync(nm('pdfjs-dist', d), join('public/pdfjs', d), { recursive: true });
 
 // 배포본에 코드나 글꼴이 들어가는 패키지
-const packages = ['@ffmpeg/ffmpeg', '@ffmpeg/core', 'pdf-lib', '@pdf-lib/standard-fonts', '@pdf-lib/upng', 'pako', 'tslib', 'pdfjs-dist', 'fflate', 'lucide', '@fontsource/jua', 'pretendard'];
+const packages = ['@ffmpeg/ffmpeg', '@ffmpeg/core', 'pdf-lib', '@pdf-lib/standard-fonts', '@pdf-lib/upng', 'pako', 'tslib', 'pdfjs-dist', 'fflate', 'qrcode-generator', 'lucide', '@fontsource/jua', 'pretendard'];
 const notes = {
   '@ffmpeg/core': [
     'FFmpeg 를 WebAssembly 로 빌드한 것. x264 등이 들어 있어 GPL-2.0-or-later 를 따른다.',
@@ -28,7 +28,7 @@ for (const name of packages) {
   if (notes[name]) out += `${notes[name]}\n`;
   const file = readdirSync(nm(name)).find((f) => /^(licen[sc]e|ofl)(\.|$)/i.test(f));
   // npm 패키지에 전문이 없는 것은 공식 저장소에서 받아 둔 파일을 쓴다.
-  const extra = { pretendard: 'licenses-src/pretendard.txt', '@ffmpeg/ffmpeg': 'licenses-src/ffmpeg-wasm.txt' }[name];
+  const extra = { pretendard: 'licenses-src/pretendard.txt', '@ffmpeg/ffmpeg': 'licenses-src/ffmpeg-wasm.txt', 'qrcode-generator': 'licenses-src/qrcode-generator.txt' }[name];
   const source = file ? nm(name, file) : extra;
   if (source) out += `\n${readFileSync(source, 'utf8').trim()}\n`;
   out += '\n';

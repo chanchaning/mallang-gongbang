@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n.js';
 import { h } from '../lib/dom.js';
 import { clamp, round1, secs } from '../lib/format.js';
 import { numberField } from './fields.js';
@@ -14,16 +15,16 @@ export function rangeSelector({ duration, start = 0, end = duration, media, peak
 
   const fill = h('div', { class: 'range-fill' });
   const handle = (which, label) => h('div', { class: 'range-handle', role: 'slider', tabindex: '0', 'aria-label': label, 'aria-valuemin': '0', 'aria-valuemax': String(max), 'data-which': which });
-  const hStart = handle('a', '시작 지점');
-  const hEnd = handle('b', '끝 지점');
+  const hStart = handle('a', tr('시작 지점'));
+  const hEnd = handle('b', tr('끝 지점'));
   const track = h('div', { class: 'range-track' });
   if (peaks) track.append(waveform(peaks));
   track.append(fill, hStart, hEnd);
 
   const numberOpts = { min: 0, max, step: 0.1, integer: false };
-  const from = numberField('시작 (초)', a.toFixed(1), numberOpts, () => typed());
-  const to = numberField('끝 (초)', b.toFixed(1), numberOpts, () => typed());
-  const order = h('p', { class: 'field-error', role: 'alert', hidden: true }, '끝은 시작보다 뒤여야 해요.');
+  const from = numberField(tr('시작 (초)'), a.toFixed(1), numberOpts, () => typed());
+  const to = numberField(tr('끝 (초)'), b.toFixed(1), numberOpts, () => typed());
+  const order = h('p', { class: 'field-error', role: 'alert', hidden: true }, tr('끝은 시작보다 뒤여야 해요.'));
   const length = h('p', { class: 'hint' });
 
   function draw() {
@@ -38,7 +39,7 @@ export function rangeSelector({ duration, start = 0, end = duration, media, peak
     hStart.setAttribute('aria-valuetext', secs(a));
     hEnd.setAttribute('aria-valuetext', secs(b));
     order.hidden = !(b - a < 0.1 - 1e-9);
-    length.textContent = `선택한 길이 ${secs(Math.max(0, b - a))}`;
+    length.textContent = tr('선택한 길이 {0}', secs(Math.max(0, b - a)));
   }
   function seek(t) { if (media && Number.isFinite(media.duration || 0)) { media.pause(); media.currentTime = t; } }
   function typed() {
@@ -82,7 +83,7 @@ export function rangeSelector({ duration, start = 0, end = duration, media, peak
   const play = media ? h('button', {
     type: 'button', class: 'btn ghost small',
     onclick: () => { media.currentTime = a; stopAt = b; media.play().catch(() => {}); },
-  }, '선택 구간 재생') : null;
+  }, tr('선택 구간 재생')) : null;
   media?.addEventListener('timeupdate', () => {
     if (stopAt != null && media.currentTime >= stopAt) { media.pause(); stopAt = null; }
   });

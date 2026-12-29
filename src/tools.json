@@ -90,6 +90,16 @@
   "action": "로고 지우기"
  },
  {
+  "id": "qr-maker",
+  "category": "image",
+  "name": "QR 코드 만들기",
+  "desc": "링크, 글, 와이파이를 그림 하나에",
+  "keywords": "qr 큐알 큐알코드 링크 주소 와이파이 wifi 생성",
+  "icon": "qr-code",
+  "accept": "",
+  "action": ""
+ },
+ {
   "id": "video-trim",
   "category": "video",
   "name": "동영상 구간 자르기",

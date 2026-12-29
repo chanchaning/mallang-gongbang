@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n.js';
 import { ArrowLeft, ArrowRight, RotateCw, Trash2, Undo2 } from 'lucide';
 import { degrees } from 'pdf-lib';
 import { h, icon } from '../lib/dom.js';
@@ -10,7 +11,7 @@ import { orderList } from '../components/order.js';
 import { toBlob } from './shared.js';
 
 const stop = (signal) => { if (signal.aborted) throw new Cancelled(); };
-const pdfOut = async (doc, info) => ({ blob: toBlob(await doc.save(), 'application/pdf'), ext: 'pdf', info: info ?? `${doc.getPageCount()}쪽` });
+const pdfOut = async (doc, info) => ({ blob: toBlob(await doc.save(), 'application/pdf'), ext: 'pdf', info: info ?? tr('{0}쪽', doc.getPageCount()) });
 
 async function inspect({ file }) {
   const pdf = await loadPdf(file);
@@ -35,18 +36,18 @@ const merge = {
   list: { min: 2 },
   async inspect(args) {
     const meta = await inspect(args);
-    return { ...meta, thumb: await thumbOf(args.file), meta: `${meta.pages}쪽 · ${bytes(args.file.size)}` };
+    return { ...meta, thumb: await thumbOf(args.file), meta: tr('{0}쪽 · {1}', meta.pages, bytes(args.file.size)) };
   },
   build(ctx) {
     const items = ctx.items;
     const total = note('');
-    const sum = () => { total.textContent = `총 ${items.reduce((n, i) => n + i.pages, 0)}쪽`; };
+    const sum = () => { total.textContent = tr('총 {0}쪽', items.reduce((n, i) => n + i.pages, 0)); };
     const order = orderList({ items, onadd: ctx.addFiles, onchange: () => { sum(); ctx.changed(); } });
     sum();
     return {
       preview: [order.el],
-      settings: [total, note('목록 순서대로 합쳐요.')],
-      working: 'PDF를 합치고 있어요',
+      settings: [total, note(tr('목록 순서대로 합쳐요.'))],
+      working: tr('PDF를 합치고 있어요'),
       added: () => { order.render(); sum(); },
       async run({ signal, progress }) {
         const list = [...items];
@@ -68,28 +69,28 @@ const split = {
   build(ctx) {
     const item = ctx.items[0];
     const n = item.pages;
-    const ranges = h('input', { type: 'text', placeholder: '예: 1-3, 4-6', oninput: () => { sync(); ctx.changed(); } });
-    const error = h('p', { class: 'field-error', hidden: true }, `쪽 범위를 다시 확인해 주세요. 1부터 ${n}까지 쓸 수 있어요. 예: 1-3, 5`);
-    const rangeField = h('div', { class: 'field' }, h('label', {}, '쪽 범위', ranges), error);
+    const ranges = h('input', { type: 'text', placeholder: tr('예: 1-3, 4-6'), oninput: () => { sync(); ctx.changed(); } });
+    const error = h('p', { class: 'field-error', hidden: true }, tr('쪽 범위를 다시 확인해 주세요. 1부터 {0}까지 쓸 수 있어요. 예: 1-3, 5', n));
+    const rangeField = h('div', { class: 'field' }, h('label', {}, tr('쪽 범위'), ranges), error);
     const count = note('');
-    const mode = pillField('방법', [['each', '한 쪽씩'], ['range', '범위 직접 입력']], 'each', () => { sync(); ctx.changed(); });
+    const mode = pillField(tr('방법'), [['each', tr('한 쪽씩')], ['range', tr('범위 직접 입력')]], 'each', () => { sync(); ctx.changed(); });
     const chosen = () => (mode.value === 'each' ? Array.from({ length: n }, (_, i) => [i + 1, i + 1]) : parseRanges(ranges.value, n));
     function sync() {
       rangeField.hidden = mode.value === 'each';
       const list = chosen();
       error.hidden = mode.value === 'each' || !ranges.value.trim() || !!list;
       count.hidden = !list;
-      count.textContent = list ? `파일 ${list.length}개가 만들어져요.` : '';
+      count.textContent = list ? tr('파일 {0}개가 만들어져요.', list.length) : '';
     }
     const thumb = h('div', { class: 'media' });
     thumbLarge(item.file, thumb);
     sync();
     return {
-      preview: [thumb, note(`총 ${n}쪽`)],
+      preview: [thumb, note(tr('총 {0}쪽', n))],
       settings: [mode.el, rangeField, count],
-      working: 'PDF를 나누고 있어요',
+      working: tr('PDF를 나누고 있어요'),
       asList: true,
-      validate: () => (chosen() ? null : mode.value === 'range' && !ranges.value.trim() ? '쪽 범위를 적어 주세요.' : '빨간 안내가 있는 칸을 고쳐 주세요.'),
+      validate: () => (chosen() ? null : mode.value === 'range' && !ranges.value.trim() ? tr('쪽 범위를 적어 주세요.') : tr('빨간 안내가 있는 칸을 고쳐 주세요.')),
       async run({ signal, progress }) {
         const list = chosen();
         const outputs = [];
@@ -97,10 +98,10 @@ const split = {
           stop(signal);
           const out = await PDFDocument.create();
           for (const page of await out.copyPages(item.pdf, Array.from({ length: b - a + 1 }, (_, k) => a - 1 + k))) out.addPage(page);
-          outputs.push(await pdfOut(out, `${a === b ? a : `${a}-${b}`}쪽`));
+          outputs.push(await pdfOut(out, tr('{0}쪽{1}', a === b ? a : `${a}-${b}`, '')));
           progress((i + 1) / list.length);
         }
-        return { outputs, meta: `파일 ${outputs.length}개` };
+        return { outputs, meta: tr('파일 {0}개', outputs.length) };
       },
     };
   },
@@ -111,10 +112,10 @@ async function thumbLarge(file, box) {
   try {
     r = await openRender(file);
     const canvas = await renderPage(r.doc, 1, { width: 480 });
-    canvas.setAttribute('aria-label', '첫 쪽 미리보기');
+    canvas.setAttribute('aria-label', tr('첫 쪽 미리보기'));
     box.append(canvas);
   } catch {
-    box.append(note('미리보기를 보여 줄 수 없지만 바꾸기는 할 수 있어요.'));
+    box.append(note(tr('미리보기를 보여 줄 수 없지만 바꾸기는 할 수 있어요.')));
   } finally {
     r?.destroy();
   }
@@ -140,18 +141,18 @@ const pagesTool = {
     function draw(focus) {
       const active = focus || (grid.contains(document.activeElement) ? [document.activeElement.closest('li')?.dataset.page, document.activeElement.dataset.key] : null);
       grid.replaceChildren(...pages.map((p, i) => {
-        const button = (key, text, node, onclick, disabled) => h('button', { type: 'button', class: 'mini', 'data-key': key, onclick, disabled, 'aria-label': `${p.index + 1}쪽 ${text}` }, icon(node, 16), text);
+        const button = (key, text, node, onclick, disabled) => h('button', { type: 'button', class: 'mini', 'data-key': key, onclick, disabled, 'aria-label': tr('{0}쪽 {1}', p.index + 1, text) }, icon(node, 16), text);
         p.holder.style.transform = `rotate(${p.turn}deg)`;
         const li = h('li', { class: p.removed ? 'removed' : null, draggable: 'true', 'data-page': String(p.index) },
           h('span', { class: 'page-frame' }, p.holder),
-          h('strong', {}, `${p.index + 1}쪽${p.removed ? ' (지움)' : ''}`),
+          h('strong', {}, tr('{0}쪽{1}', p.index + 1, p.removed ? tr(' (지움)') : '')),
           h('span', { class: 'page-buttons' },
-            button('prev', '앞으로', ArrowLeft, () => move(i, i - 1), i === 0),
-            button('next', '뒤로', ArrowRight, () => move(i, i + 1), i === pages.length - 1),
-            button('turn', '돌리기', RotateCw, () => { p.turn = (p.turn + 90) % 360; changed(); }, p.removed),
+            button('prev', tr('앞으로'), ArrowLeft, () => move(i, i - 1), i === 0),
+            button('next', tr('뒤로'), ArrowRight, () => move(i, i + 1), i === pages.length - 1),
+            button('turn', tr('돌리기'), RotateCw, () => { p.turn = (p.turn + 90) % 360; changed(); }, p.removed),
             p.removed
-              ? button('remove', '되돌리기', Undo2, () => { p.removed = false; changed(); })
-              : button('remove', '지우기', Trash2, () => { p.removed = true; changed(); })));
+              ? button('remove', tr('되돌리기'), Undo2, () => { p.removed = false; changed(); })
+              : button('remove', tr('지우기'), Trash2, () => { p.removed = true; changed(); })));
         li.addEventListener('dragstart', (e) => { dragged = i; e.dataTransfer.setData('text/plain', String(i)); });
         li.addEventListener('dragover', (e) => { if (dragged != null) e.preventDefault(); });
         li.addEventListener('drop', (e) => { if (dragged == null) return; e.preventDefault(); e.stopPropagation(); const from = dragged; dragged = null; move(from, i); });
@@ -178,12 +179,12 @@ const pagesTool = {
     const resetButton = h('button', { type: 'button', class: 'btn ghost small', onclick: () => {
       pages = initial().map((p, i) => ({ ...p, holder: thumbs[i] }));
       changed();
-    } }, '처음 상태로');
+    } }, tr('처음 상태로'));
     return {
       preview: [grid],
-      settings: [note('쪽을 끌어서 옮기거나 버튼으로 바꿔 주세요.'), resetButton],
-      working: 'PDF를 저장하고 있어요',
-      validate: () => (pages.every((p) => p.removed) ? '쪽을 하나 이상 남겨 주세요.' : null),
+      settings: [note(tr('쪽을 끌어서 옮기거나 버튼으로 바꿔 주세요.')), resetButton],
+      working: tr('PDF를 저장하고 있어요'),
+      validate: () => (pages.every((p) => p.removed) ? tr('쪽을 하나 이상 남겨 주세요.') : null),
       async run({ signal }) {
         const keep = pages.filter((p) => !p.removed);
         const out = await PDFDocument.create();
@@ -213,12 +214,12 @@ const imageToPdf = {
   },
   build(ctx) {
     const items = ctx.items;
-    const size = pillField('쪽 크기', [['image', '이미지 크기 그대로'], ['a4', 'A4']], 'image', ctx.changed);
+    const size = pillField(tr('쪽 크기'), [['image', tr('이미지 크기 그대로')], ['a4', 'A4']], 'image', ctx.changed);
     const order = orderList({ items, onadd: ctx.addFiles, onchange: ctx.changed });
     return {
       preview: [order.el],
-      settings: [size.el, note('이미지 한 장이 한 쪽이 돼요.')],
-      working: 'PDF를 만들고 있어요',
+      settings: [size.el, note(tr('이미지 한 장이 한 쪽이 돼요.'))],
+      working: tr('PDF를 만들고 있어요'),
       added: () => order.render(),
       async run({ signal, progress }) {
         const list = [...items];
@@ -254,14 +255,14 @@ const pdfToImage = {
   inspect,
   build(ctx) {
     const item = ctx.items[0];
-    const format = pillField('저장 형식', [['png', 'PNG'], ['jpg', 'JPG']], 'png', ctx.changed);
-    const dpi = pillField('선명도', [['150', '보통 (150dpi)'], ['220', '선명 (220dpi)']], '150', ctx.changed);
+    const format = pillField(tr('저장 형식'), [['png', 'PNG'], ['jpg', 'JPG']], 'png', ctx.changed);
+    const dpi = pillField(tr('선명도'), [['150', tr('보통 (150dpi)')], ['220', tr('선명 (220dpi)')]], '150', ctx.changed);
     const thumb = h('div', { class: 'media' });
     thumbLarge(item.file, thumb);
     return {
-      preview: [thumb, note(`총 ${item.pages}쪽`)],
-      settings: [format.el, dpi.el, note(`이미지 ${item.pages}개가 만들어져요.`)],
-      working: '이미지로 바꾸고 있어요',
+      preview: [thumb, note(tr('총 {0}쪽', item.pages))],
+      settings: [format.el, dpi.el, note(tr('이미지 {0}개가 만들어져요.', item.pages))],
+      working: tr('이미지로 바꾸고 있어요'),
       asList: true,
       async run({ signal, progress }) {
         const ext = format.value;
@@ -272,14 +273,14 @@ const pdfToImage = {
             stop(signal);
             const canvas = await renderPage(r.doc, i, { scale: +dpi.value / 72 });
             const blob = await canvasBlob(canvas, ext === 'jpg' ? 'image/jpeg' : 'image/png', 0.92);
-            outputs.push({ blob, ext, info: `${i}쪽 · ${canvas.width} × ${canvas.height}` });
+            outputs.push({ blob, ext, info: tr('{0}쪽 · {1} × {2}', i, canvas.width, canvas.height) });
             canvas.width = 0;
             progress(i / item.pages);
           }
         } finally {
           r.destroy();
         }
-        return { outputs, meta: `이미지 ${outputs.length}개` };
+        return { outputs, meta: tr('이미지 {0}개', outputs.length) };
       },
     };
   },

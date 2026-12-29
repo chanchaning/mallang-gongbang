@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n.js';
 import { ArrowDown, ArrowUp, X } from 'lucide';
 import { h, icon } from '../lib/dom.js';
 import { bytes } from '../lib/format.js';
@@ -22,9 +23,9 @@ export function orderList({ items, onchange, onadd }) {
         h('span', { class: 'thumb' }, item.thumb || null),
         h('span', { class: 'file-name' }, h('span', { class: 'ellipsis', title: item.file.name }, item.file.name), h('small', {}, item.meta || bytes(item.file.size))),
         h('span', { class: 'row tight' },
-          button('위로', ArrowUp, () => { move(i, i - 1); refocus(i - 1, 'up'); }, i === 0, 'up'),
-          button('아래로', ArrowDown, () => { move(i, i + 1); refocus(i + 1, 'down'); }, i === items.length - 1, 'down'),
-          button('빼기', X, () => { items.splice(i, 1); render(); onchange?.(); refocus(Math.min(i, items.length - 1), 'remove'); }, false, 'remove')));
+          button(tr('위로'), ArrowUp, () => { move(i, i - 1); refocus(i - 1, 'up'); }, i === 0, 'up'),
+          button(tr('아래로'), ArrowDown, () => { move(i, i + 1); refocus(i + 1, 'down'); }, i === items.length - 1, 'down'),
+          button(tr('빼기'), X, () => { items.splice(i, 1); render(); onchange?.(); refocus(Math.min(i, items.length - 1), 'remove'); }, false, 'remove')));
       li.addEventListener('dragstart', (e) => { dragged = i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); });
       li.addEventListener('dragover', (e) => { if (dragged != null) e.preventDefault(); });
       li.addEventListener('drop', (e) => { if (dragged == null) return; e.preventDefault(); e.stopPropagation(); move(dragged, i); dragged = null; });
@@ -39,5 +40,5 @@ export function orderList({ items, onchange, onadd }) {
     b?.focus();
   }
   render();
-  return { el: h('div', { class: 'order-wrap' }, list, h('button', { type: 'button', class: 'btn ghost', onclick: onadd }, '파일 더 넣기')), render };
+  return { el: h('div', { class: 'order-wrap' }, list, h('button', { type: 'button', class: 'btn ghost', onclick: onadd }, tr('파일 더 넣기'))), render };
 }

@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n.js';
 import { h } from '../lib/dom.js';
 import { AppError } from '../lib/errors.js';
 import { clamp } from '../lib/format.js';
@@ -39,13 +40,13 @@ const logoEraser = {
     const cx = logo ? logo.cx : W - (W > 1024 && H > 1024 ? 112 : 56);
     const cy = logo ? logo.cy : H - (W > 1024 && H > 1024 ? 112 : 56);
     const box = cropBox({
-      media: imagePreview(item.src), width: W, height: H, ratios: ['free'], label: '로고 영역', onchange: ctx.changed,
+      media: imagePreview(item.src), width: W, height: H, ratios: ['free'], label: tr('로고 영역'), onchange: ctx.changed,
       start: { x: cx - size / 2, y: cy - size / 2, w: size, h: size },
     });
-    const where = pillField('로고 위치', [['auto', '자동으로 찾은 곳'], ['hand', '직접 고르기']], logo ? 'auto' : 'hand', () => { sync(); ctx.changed(); });
-    const how = pillField('지우는 방법', [['restore', '밑그림 되살리기'], ['fill', '주변 무늬로 채우기']], 'restore', ctx.changed);
-    const mine = switchField('내가 만든 이미지예요', false, ctx.changed);
-    const hand = h('div', { class: 'stack' }, note('상자를 로고에 딱 맞게 옮겨 주세요.'), box.controls, how.el);
+    const where = pillField(tr('로고 위치'), [['auto', tr('자동으로 찾은 곳')], ['hand', tr('직접 고르기')]], logo ? 'auto' : 'hand', () => { sync(); ctx.changed(); });
+    const how = pillField(tr('지우는 방법'), [['restore', tr('밑그림 되살리기')], ['fill', tr('주변 무늬로 채우기')]], 'restore', ctx.changed);
+    const mine = switchField(tr('내가 만든 이미지예요'), false, ctx.changed);
+    const hand = h('div', { class: 'stack' }, note(tr('상자를 로고에 딱 맞게 옮겨 주세요.')), box.controls, how.el);
     const sync = () => {
       const auto = where.value === 'auto';
       hand.hidden = auto;
@@ -56,19 +57,19 @@ const logoEraser = {
     return {
       preview: [box.stage, note(`${W} × ${H} · ${item.format}`)],
       settings: [
-        logo ? note('로고를 찾았어요.') : note('로고를 자동으로 찾지 못했어요. 로고가 보이면 직접 골라 주세요.', 'warn'),
+        logo ? note(tr('로고를 찾았어요.')) : note(tr('로고를 자동으로 찾지 못했어요. 로고가 보이면 직접 골라 주세요.'), 'warn'),
         where.el, hand, mine.el,
-        note('재미나이로 직접 만든 이미지에만 써 주세요. 눈에 보이는 로고만 지워요. 보이지 않는 AI 표시(SynthID)는 지우지 않아요.'),
+        note(tr('재미나이로 직접 만든 이미지에만 써 주세요. 눈에 보이는 로고만 지워요. 보이지 않는 AI 표시(SynthID)는 지우지 않아요.')),
       ],
-      working: '로고를 지우고 있어요',
+      working: tr('로고를 지우고 있어요'),
       validate() {
         if (where.value === 'hand') {
-          if (!box.valid()) return '빨간 안내가 있는 칸을 고쳐 주세요.';
+          if (!box.valid()) return tr('빨간 안내가 있는 칸을 고쳐 주세요.');
           const r = box.rect();
-          if (Math.max(r.w, r.h) > limit) return `상자는 가로, 세로 ${limit}px까지예요. 로고에 맞게 줄여 주세요.`;
-          if (Math.min(r.w, r.h) < 8) return '상자가 너무 작아요.';
+          if (Math.max(r.w, r.h) > limit) return tr('상자는 가로, 세로 {0}px까지예요. 로고에 맞게 줄여 주세요.', limit);
+          if (Math.min(r.w, r.h) < 8) return tr('상자가 너무 작아요.');
         }
-        return mine.value ? null : '내가 만든 이미지인지 확인해 주세요.';
+        return mine.value ? null : tr('내가 만든 이미지인지 확인해 주세요.');
       },
       async run() {
         await new Promise((r) => setTimeout(r, 50)); // 진행 화면이 먼저 보이게 한다.
@@ -85,14 +86,14 @@ const logoEraser = {
           restoreLogo(part, p);
           if (item.format !== 'PNG') smoothEdge(part, p);
         } else if (how.value === 'restore') {
-          throw new AppError('상자 안에서 재미나이 로고 모양을 찾지 못했어요. 상자를 로고에 더 딱 맞추거나 "주변 무늬로 채우기"를 골라 주세요.');
+          throw new AppError(tr('상자 안에서 재미나이 로고 모양을 찾지 못했어요. 상자를 로고에 더 딱 맞추거나 "주변 무늬로 채우기"를 골라 주세요.'));
         } else if (!fillBox(part, local)) {
-          throw new AppError('이미지가 작아서 채울 무늬를 찾지 못했어요.');
+          throw new AppError(tr('이미지가 작아서 채울 무늬를 찾지 못했어요.'));
         }
         g.putImageData(part, x, y);
         const [type, ext] = TYPES[item.format];
         const blob = await keepProvenance(item.file, await canvasBlob(canvas, type, 0.95));
-        return { outputs: [{ blob, ext, info: `${W} × ${H} · ${p ? '밑그림을 되살렸어요' : '주변 무늬로 채웠어요'}` }] };
+        return { outputs: [{ blob, ext, info: `${W} × ${H} · ${p ? tr('밑그림을 되살렸어요') : tr('주변 무늬로 채웠어요')}` }] };
       },
     };
   },

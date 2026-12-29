@@ -1,3 +1,4 @@
+import { tr } from './i18n.js';
 import { extOf, bytes } from './format.js';
 import { MAX_BYTES } from '../config.js';
 import { AppError, MSG } from './errors.js';
@@ -38,7 +39,7 @@ const sameFamily = (a, b) => a === b || FAMILY.some((f) => f.includes(a) && f.in
  * 맞으면 형식 이름을 돌려주고 아니면 AppError 를 던진다.
  */
 export async function checkFile(file, accept, target) {
-  if (file.size > MAX_BYTES) throw new AppError(`파일이 너무 커요. 200MB까지 받을 수 있어요. (넣은 파일: ${bytes(file.size)})`, { kind: 'size' });
+  if (file.size > MAX_BYTES) throw new AppError(tr('파일이 너무 커요. 200MB까지 받을 수 있어요. (넣은 파일: {0})', bytes(file.size)), { kind: 'size' });
   if (!file.size) throw new AppError(MSG.read, { kind: 'read' });
   const formats = accept.split(', ');
   const ext = EXT[extOf(file.name)] || extOf(file.name);
@@ -56,6 +57,6 @@ export async function checkFile(file, accept, target) {
     // 이름은 맞는데 내용이 그 형식이 아니다.
     throw new AppError(MSG.read, { kind: 'read' });
   }
-  const josa = /(영상|파일)$/.test(target) ? '을' : '를';
-  throw new AppError(`이 파일은 열 수 없어요. ${accept} ${target}${josa} 넣어 주세요. (넣은 파일: ${file.name})`, { kind: 'type' });
+  const josa = /(영상|파일)$/.test(target) ? tr('을') : tr('를');
+  throw new AppError(tr('이 파일은 열 수 없어요. {0} {1}{2} 넣어 주세요. (넣은 파일: {3})', accept, target, josa, file.name), { kind: 'type' });
 }

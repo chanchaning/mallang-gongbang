@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n.js';
 import { h } from '../lib/dom.js';
 import { extOf, bytes } from '../lib/format.js';
 import { decodeImage, canvasOf, canvasBlob } from '../lib/media.js';
@@ -34,10 +35,10 @@ const resize = {
   build(ctx) {
     const item = ctx.items[0];
     const { width: W, height: H } = item;
-    const keep = switchField('비율 유지', true, (v) => { if (v) follow('w'); ctx.changed(); });
+    const keep = switchField(tr('비율 유지'), true, (v) => { if (v) follow('w'); ctx.changed(); });
     const opts = { min: 1, max: 10000 };
-    const width = numberField('너비 (px)', W, opts, () => { follow('w'); ctx.changed(); });
-    const height = numberField('높이 (px)', H, opts, () => { follow('h'); ctx.changed(); });
+    const width = numberField(tr('너비 (px)'), W, opts, () => { follow('w'); ctx.changed(); });
+    const height = numberField(tr('높이 (px)'), H, opts, () => { follow('h'); ctx.changed(); });
     function follow(from) {
       if (!keep.value) return;
       if (from === 'w' && width.valid()) height.set(Math.max(1, Math.round((width.value * H) / W)));
@@ -50,9 +51,9 @@ const resize = {
     } }, `${p}%`)));
     return {
       preview: [h('div', { class: 'media' }, imagePreview(item.src)), about(item)],
-      settings: [h('div', { class: 'grid2' }, width.el, height.el), keep.el, quick, note('형식은 원본 그대로 저장해요.')],
-      working: '크기를 바꾸고 있어요',
-      validate: () => (width.valid() && height.valid() ? null : '빨간 안내가 있는 칸을 고쳐 주세요.'),
+      settings: [h('div', { class: 'grid2' }, width.el, height.el), keep.el, quick, note(tr('형식은 원본 그대로 저장해요.'))],
+      working: tr('크기를 바꾸고 있어요'),
+      validate: () => (width.valid() && height.valid() ? null : tr('빨간 안내가 있는 칸을 고쳐 주세요.')),
       run: async () => ({ outputs: [await draw(item, item.format, { width: width.value, height: height.value })] }),
     };
   },
@@ -67,8 +68,8 @@ const crop = {
     return {
       preview: [box.stage, about(item)],
       settings: [box.controls],
-      working: '자르고 있어요',
-      validate: () => (box.valid() ? null : '빨간 안내가 있는 칸을 고쳐 주세요.'),
+      working: tr('자르고 있어요'),
+      validate: () => (box.valid() ? null : tr('빨간 안내가 있는 칸을 고쳐 주세요.')),
       async run() {
         const r = box.rect();
         return { outputs: [await draw(item, item.format, { sx: r.x, sy: r.y, sw: r.w, sh: r.h })] };
@@ -97,15 +98,15 @@ const convert = {
     const alpha = await hasAlpha(item);
     const value = h('output', {}, '90');
     const slider = h('input', { type: 'range', min: '10', max: '100', step: '1', value: '90', oninput: () => { value.textContent = slider.value; ctx.changed(); } });
-    const quality = h('label', { class: 'field' }, h('span', { class: 'row between' }, '화질', value), slider);
-    const warn = note('투명한 부분은 흰색이 돼요.', 'warn');
+    const quality = h('label', { class: 'field' }, h('span', { class: 'row between' }, tr('화질'), value), slider);
+    const warn = note(tr('투명한 부분은 흰색이 돼요.'), 'warn');
     const sync = () => { quality.hidden = format.value === 'PNG'; warn.hidden = !(alpha && format.value === 'JPG'); };
-    const format = pillField('저장 형식', [['PNG', 'PNG'], ['JPG', 'JPG'], ['WebP', 'WebP']], item.format === 'JPG' ? 'PNG' : 'JPG', () => { sync(); ctx.changed(); });
+    const format = pillField(tr('저장 형식'), [['PNG', 'PNG'], ['JPG', 'JPG'], ['WebP', 'WebP']], item.format === 'JPG' ? 'PNG' : 'JPG', () => { sync(); ctx.changed(); });
     sync();
     return {
       preview: [h('div', { class: 'media' }, imagePreview(item.src)), note(`${item.width} × ${item.height} · ${item.format} · ${bytes(item.file.size)}`)],
       settings: [format.el, quality, warn],
-      working: '형식을 바꾸고 있어요',
+      working: tr('형식을 바꾸고 있어요'),
       async run() {
         const out = await draw(item, format.value, { quality: +slider.value / 100 });
         out.ext = FORMATS[format.value][1];

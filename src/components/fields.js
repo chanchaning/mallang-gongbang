@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n.js';
 import { h, nextId } from '../lib/dom.js';
 
 export function selectField(label, options, value, onchange) {
@@ -31,7 +32,7 @@ export function numberField(label, value, { min, max, step = 1, integer = true, 
   const show = () => {
     const bad = !valid();
     error.hidden = !bad;
-    error.textContent = bad ? message || `${min}에서 ${max} 사이로 적어 주세요.` : '';
+    error.textContent = bad ? message || tr('{0}에서 {1} 사이로 적어 주세요.', min, max) : '';
     input.setAttribute('aria-invalid', String(bad));
     if (bad) input.setAttribute('aria-describedby', error.id); else input.removeAttribute('aria-describedby');
   };

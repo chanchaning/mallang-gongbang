@@ -21,6 +21,12 @@ header .wrap{display:flex;align-items:center;gap:var(--s4);min-height:68px}
 header nav{display:flex;gap:4px;margin-left:auto}
 header nav a,.sub a{display:inline-flex;align-items:center;justify-content:center;padding:0 14px;min-height:40px;min-width:40px;border-radius:var(--r-pill);white-space:nowrap;font-weight:600}
 header nav a:hover,.sub a:hover,.chip:hover{background:var(--surface-2)}
+.head-tools{display:flex;align-items:center;gap:var(--s2)}
+.lang{height:44px;border:2px solid var(--control-line);border-radius:var(--r-pill);background:var(--surface);padding:0 10px;font-size:16px;cursor:pointer}
+.lang-hint{background:var(--accent);color:var(--surface)}
+.lang-hint .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--s2) var(--s4);padding-top:8px;padding-bottom:8px;position:relative;padding-right:56px}
+.lang-hint .btn{box-shadow:none}
+.lang-close{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
 .theme{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--control-line);background:var(--surface);cursor:pointer;display:grid;place-items:center}
 footer{margin-top:var(--s8);border-top:2px solid var(--line);padding:var(--s5) 0;color:var(--text-sub);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);justify-content:space-between}
@@ -197,13 +203,24 @@ legend{margin-bottom:6px}
 .donate img{display:block}
 .donate figure img{width:180px;height:180px;margin:0 auto;border-radius:var(--r-m)}
 
+.qr-view{width:100%;display:flex;flex-direction:column;align-items:center;gap:var(--s3)}
+.qr-view canvas{width:min(100%,360px);height:auto;border-radius:var(--r-m);border:2px solid var(--line)}
+input[type=color]{width:100%;height:44px;border:2px solid var(--control-line);border-radius:var(--r-s);background:var(--surface);padding:4px;cursor:pointer}
+
+/* 일본어: 두 글꼴에 한자가 없어 기기 글꼴로 통일하고, 단어 단위 줄바꿈을 끈다. */
+:root[lang=ja]{--font-head:'Hiragino Maru Gothic ProN','Yu Gothic UI','Meiryo',sans-serif;--font-body:'Hiragino Sans','Yu Gothic UI','Meiryo',system-ui,sans-serif}
+:root[lang=ja] body{word-break:normal;line-break:strict}
+:root[lang=ja] :is(h1,h2,h3){font-weight:700}
+:root[lang=ja] :is(h1,h2,h3,.hero p){word-break:auto-phrase;text-wrap:balance}
+.logo,:root[lang=ja] .logo{font-family:'Jua','Malgun Gothic',sans-serif}
+
 @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
   .wrap{padding:0 16px}
   header .wrap{flex-wrap:wrap;padding-top:10px;padding-bottom:6px;gap:8px}
   header nav{order:3;width:100%;margin:0;gap:0;justify-content:space-between}
   header nav a{padding:0 4px;font-size:15px}
-  .theme{margin-left:auto}
+  .head-tools{margin-left:auto}
   .hero{flex-direction:column;text-align:center;gap:var(--s4);padding:var(--s5) 0}
   .hero-mascot{width:132px}
   .hero h1{font-size:30px}

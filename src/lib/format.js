@@ -1,8 +1,9 @@
+import { tr } from './i18n.js';
 export function bytes(n) {
   if (n < 1024 * 1024) return `${Math.max(n ? 1 : 0, Math.round(n / 1024))}KB`;
   return `${(n / 1024 / 1024).toFixed(1)}MB`;
 }
-export const secs = (s) => `${s.toFixed(1)}초`;
+export const secs = (s) => tr('{0}초', s.toFixed(1));
 export const baseName = (name) => name.replace(/\.[^.]*$/, '') || name;
 export const extOf = (name) => (/\.([^.]+)$/.exec(name)?.[1] || '').toLowerCase();
 export const round1 = (n) => Math.round(n * 10) / 10;

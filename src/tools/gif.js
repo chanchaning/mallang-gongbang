@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n.js';
 import { h } from '../lib/dom.js';
 import { AppError, MSG } from '../lib/errors.js';
 import { bytes, round1, secs } from '../lib/format.js';
@@ -32,25 +33,25 @@ function gifOutput(data, delaysFor) {
 const videoToGif = {
   target: 'video',
   engine: true,
-  desc: '원하는 구간을 골라 움직이는 그림으로 만들어요.',
+  desc: tr('원하는 구간을 골라 움직이는 그림으로 만들어요.'),
   inspect: inspectVideo,
   build(ctx) {
     const item = ctx.items[0];
     const { el, media } = videoPreview(item);
-    const long = note('구간이 길면 용량이 커지고 오래 걸려요.', 'warn');
+    const long = note(tr('구간이 길면 용량이 커지고 오래 걸려요.'), 'warn');
     const range = rangeSelector({ duration: item.duration, start: 0, end: Math.min(5, item.duration), media, onchange: () => { long.hidden = range.end - range.start <= 15; ctx.changed(); } });
     long.hidden = range.end - range.start <= 15;
-    const widths = [['0', '원본'], ...[640, 480, 320, 240].map((w) => [String(w), `${w}px`, w > item.width])];
-    const width = selectField('가로 크기', widths, item.width >= 480 ? '480' : '0', ctx.changed);
-    const fps = pillField('초당 장면 수', [['5', '5장'], ['10', '10장'], ['15', '15장'], ['20', '20장']], '10', ctx.changed);
-    const count = numberField('반복 횟수', 3, { min: 2, max: 100 }, ctx.changed);
+    const widths = [['0', tr('원본')], ...[640, 480, 320, 240].map((w) => [String(w), `${w}px`, w > item.width])];
+    const width = selectField(tr('가로 크기'), widths, item.width >= 480 ? '480' : '0', ctx.changed);
+    const fps = pillField(tr('초당 장면 수'), [['5', tr('5장')], ['10', tr('10장')], ['15', tr('15장')], ['20', tr('20장')]], '10', ctx.changed);
+    const count = numberField(tr('반복 횟수'), 3, { min: 2, max: 100 }, ctx.changed);
     count.el.hidden = true;
-    const repeat = selectField('반복', [['0', '계속 반복'], ['once', '한 번'], ['count', '횟수 직접']], '0', (v) => { count.el.hidden = v !== 'count'; ctx.changed(); });
+    const repeat = selectField(tr('반복'), [['0', tr('계속 반복')], ['once', tr('한 번')], ['count', tr('횟수 직접')]], '0', (v) => { count.el.hidden = v !== 'count'; ctx.changed(); });
     return {
       preview: [el, range.el, long],
       settings: [width.el, fps.el, repeat.el, count.el],
-      working: 'GIF를 만들고 있어요',
-      validate: () => (!range.valid() || (repeat.value === 'count' && !count.valid()) ? '빨간 안내가 있는 칸을 고쳐 주세요.' : null),
+      working: tr('GIF를 만들고 있어요'),
+      validate: () => (!range.valid() || (repeat.value === 'count' && !count.valid()) ? tr('빨간 안내가 있는 칸을 고쳐 주세요.') : null),
       async run({ signal, progress }) {
         const length = range.end - range.start;
         const scale = +width.value ? `,scale=${+width.value}:-1:flags=lanczos` : '';
@@ -85,14 +86,14 @@ const gifMaker = {
   inspect: inspectStill,
   build(ctx) {
     const items = ctx.items;
-    const img = h('img', { alt: '정한 속도로 움직이는 미리보기' });
-    const interval = numberField('장면 간격 (초)', 0.5, { min: 0.1, max: 5, step: 0.1, integer: false }, () => { restart(); ctx.changed(); });
+    const img = h('img', { alt: tr('정한 속도로 움직이는 미리보기') });
+    const interval = numberField(tr('장면 간격 (초)'), 0.5, { min: 0.1, max: 5, step: 0.1, integer: false }, () => { restart(); ctx.changed(); });
     const firstWidth = items[0].width;
     const widths = firstWidth < 640
-      ? [[String(firstWidth), `원본 (${firstWidth}px)`], ...[480, 320].filter((w) => w < firstWidth).map((w) => [String(w), `${w}px`])]
+      ? [[String(firstWidth), tr('원본 ({0}px)', firstWidth)], ...[480, 320].filter((w) => w < firstWidth).map((w) => [String(w), `${w}px`])]
       : [['640', '640px'], ['480', '480px'], ['320', '320px']];
-    const width = pillField('가로 크기', widths, widths[0][0], ctx.changed);
-    const repeat = pillField('반복', [['0', '계속 반복'], ['-1', '한 번']], '0', ctx.changed);
+    const width = pillField(tr('가로 크기'), widths, widths[0][0], ctx.changed);
+    const repeat = pillField(tr('반복'), [['0', tr('계속 반복')], ['-1', tr('한 번')]], '0', ctx.changed);
     let frame = 0;
     let timer;
     function show() {
@@ -110,10 +111,10 @@ const gifMaker = {
     restart();
     return {
       preview: [h('div', { class: 'media' }, img), order.el],
-      settings: [interval.el, width.el, repeat.el, note('비율은 첫 이미지를 따라요. 비율이 다른 이미지는 흰 여백이 생겨요.')],
-      working: 'GIF를 만들고 있어요',
+      settings: [interval.el, width.el, repeat.el, note(tr('비율은 첫 이미지를 따라요. 비율이 다른 이미지는 흰 여백이 생겨요.'))],
+      working: tr('GIF를 만들고 있어요'),
       added: () => { order.render(); restart(); },
-      validate: () => (interval.valid() ? null : '빨간 안내가 있는 칸을 고쳐 주세요.'),
+      validate: () => (interval.valid() ? null : tr('빨간 안내가 있는 칸을 고쳐 주세요.')),
       async run({ signal, progress }) {
         const list = [...items];
         const W = Math.min(+width.value, list[0].width);
@@ -196,9 +197,9 @@ const gifEdit = {
     crop.stage.classList.add('off');
     crop.controls.hidden = true;
     const base = () => (cropOn ? crop.rect() : { x: 0, y: 0, w: SW, h: SH });
-    const width = numberField('가로 (px)', SW, { min: 1, max: 4000 }, () => { widthTouched = true; sync(); ctx.changed(); });
+    const width = numberField(tr('가로 (px)'), SW, { min: 1, max: 4000 }, () => { widthTouched = true; sync(); ctx.changed(); });
     const heightNote = note('');
-    const cropSwitch = switchField('자르기 켜기', false, (v) => {
+    const cropSwitch = switchField(tr('자르기 켜기'), false, (v) => {
       cropOn = v;
       crop.stage.classList.toggle('off', !v);
       crop.controls.hidden = !v;
@@ -208,36 +209,36 @@ const gifEdit = {
     function sync() {
       const r = base();
       if (!widthTouched) width.set(r.w);
-      heightNote.textContent = width.valid() ? `세로 ${Math.max(1, Math.round((r.h * width.value) / r.w))}px (비율 유지)` : '';
+      heightNote.textContent = width.valid() ? tr('세로 {0}px (비율 유지)', Math.max(1, Math.round((r.h * width.value) / r.w))) : '';
     }
-    const speed = selectField('속도', ['0.25', '0.5', '1', '1.5', '2', '4'].map((v) => [v, `${v}배`]), '1', ctx.changed);
-    const reverse = switchField('거꾸로 재생', false, ctx.changed);
-    const text = h('textarea', { rows: '2', maxlength: '40', placeholder: '자막 (40자, 2줄까지)', oninput: () => {
+    const speed = selectField(tr('속도'), ['0.25', '0.5', '1', '1.5', '2', '4'].map((v) => [v, tr('{0}배', v)]), '1', ctx.changed);
+    const reverse = switchField(tr('거꾸로 재생'), false, ctx.changed);
+    const text = h('textarea', { rows: '2', maxlength: '40', placeholder: tr('자막 (40자, 2줄까지)'), oninput: () => {
       const lines = text.value.split('\n');
       if (lines.length > 2) text.value = `${lines[0]}\n${lines.slice(1).join(' ')}`;
       ctx.changed();
     } });
-    const position = pillField('위치', [['top', '위'], ['middle', '가운데'], ['bottom', '아래']], 'bottom', ctx.changed);
-    const size = pillField('크기', [['small', '작게'], ['normal', '보통'], ['large', '크게']], 'normal', ctx.changed);
-    const color = pillField('색', [['white', '흰색'], ['black', '검정'], ['yellow', '노랑']], 'white', ctx.changed);
+    const position = pillField(tr('위치'), [['top', tr('위')], ['middle', tr('가운데')], ['bottom', tr('아래')]], 'bottom', ctx.changed);
+    const size = pillField(tr('크기'), [['small', tr('작게')], ['normal', tr('보통')], ['large', tr('크게')]], 'normal', ctx.changed);
+    const color = pillField(tr('색'), [['white', tr('흰색')], ['black', tr('검정')], ['yellow', tr('노랑')]], 'white', ctx.changed);
     const group = (title, ...body) => h('details', { class: 'group' }, h('summary', {}, title), h('div', { class: 'stack' }, body));
     sync();
     return {
-      preview: [crop.stage, note(`${SW} × ${SH} · ${secs(gifSeconds(item.delays))} · ${item.delays.length}장면`)],
+      preview: [crop.stage, note(tr('{0} × {1} · {2} · {3}장면', SW, SH, secs(gifSeconds(item.delays)), item.delays.length))],
       settings: [
-        group('크기', width.el, heightNote),
-        group('자르기', cropSwitch.el, crop.controls),
-        group('속도', speed.el),
-        group('거꾸로', reverse.el),
-        group('자막', h('label', { class: 'field' }, '글', text), position.el, size.el, color.el),
+        group(tr('크기'), width.el, heightNote),
+        group(tr('자르기'), cropSwitch.el, crop.controls),
+        group(tr('속도'), speed.el),
+        group(tr('거꾸로'), reverse.el),
+        group(tr('자막'), h('label', { class: 'field' }, tr('글'), text), position.el, size.el, color.el),
       ],
-      working: 'GIF를 고치고 있어요',
+      working: tr('GIF를 고치고 있어요'),
       validate() {
-        if (!width.valid() || (cropOn && !crop.valid())) return '빨간 안내가 있는 칸을 고쳐 주세요.';
+        if (!width.valid() || (cropOn && !crop.valid())) return tr('빨간 안내가 있는 칸을 고쳐 주세요.');
         const r = base();
         const changedSize = cropOn && (r.w !== SW || r.h !== SH);
         const same = !changedSize && width.value === r.w && speed.value === '1' && !reverse.value && !text.value.trim();
-        return same ? '바꿀 설정을 하나 이상 골라 주세요.' : null;
+        return same ? tr('바꿀 설정을 하나 이상 골라 주세요.') : null;
       },
       async run({ signal, progress }) {
         const r = base();
@@ -281,11 +282,11 @@ const gifOptimize = {
   inspect: inspectGif,
   build(ctx) {
     const item = ctx.items[0];
-    const level = pillField('줄이는 정도', [['light', '살짝 (256색)', '화질 우선'], ['normal', '보통 (128색)', '균형'], ['strong', '많이 (64색, 가로 75%)', '용량 우선']], 'normal', ctx.changed);
+    const level = pillField(tr('줄이는 정도'), [['light', tr('살짝 (256색)'), tr('화질 우선')], ['normal', tr('보통 (128색)'), tr('균형')], ['strong', tr('많이 (64색, 가로 75%)'), tr('용량 우선')]], 'normal', ctx.changed);
     return {
-      preview: [h('div', { class: 'media' }, imagePreview(item.src)), note(`${item.width} × ${item.height} · ${item.delays.length}장면 · ${bytes(item.file.size)}`)],
+      preview: [h('div', { class: 'media' }, imagePreview(item.src)), note(tr('{0} × {1} · {2}장면 · {3}', item.width, item.height, item.delays.length, bytes(item.file.size)))],
       settings: [level.el],
-      working: '용량을 줄이고 있어요',
+      working: tr('용량을 줄이고 있어요'),
       async run({ signal, progress }) {
         const [colors, k] = { light: [256, 1], normal: [128, 1], strong: [64, 0.75] }[level.value];
         const scale = k < 1 ? `scale=${Math.max(1, Math.round(item.width * k))}:-1:flags=lanczos,` : '';
@@ -312,8 +313,8 @@ const gifToMp4 = {
     const item = ctx.items[0];
     return {
       preview: [h('div', { class: 'media' }, imagePreview(item.src)), note(`${item.width} × ${item.height} · ${secs(gifSeconds(item.delays))}`)],
-      settings: [note('설정 없이 바로 바꿀 수 있어요.')],
-      working: 'MP4로 바꾸고 있어요',
+      settings: [note(tr('설정 없이 바로 바꿀 수 있어요.'))],
+      working: tr('MP4로 바꾸고 있어요'),
       async run({ signal, progress }) {
         const seconds = gifSeconds(item.delays);
         const W = item.width + (item.width % 2);

@@ -1,21 +1,20 @@
+import { tr, link, LANG, ROOT, HOME_URL, prefixOf } from './lib/i18n.js';
 import { Moon, Sun } from 'lucide';
 import '@fontsource/jua/400.css';
 import './fonts.css';
 import './tokens.css';
 import './style.css';
-import tools from './tools.json';
-import guides from './guides.js';
+import { tools, guides, site } from './lib/content.js';
 import { BRAND } from './config.js';
-import { SITE, HOME, HELP } from './site.js';
+import { SITE } from './site.js';
+import { goSavedLanguage, languageSelect, languageHint } from './components/language.js';
 import { h, icon, mascot, preloadMascots } from './lib/dom.js';
 import { CATEGORIES, homePage } from './pages/home.js';
 import { helpPage } from './pages/help.js';
 import { toolPage } from './pages/tool.js';
 import { donateBox } from './pages/donate.js';
 
-// 사이트의 뿌리 주소. 주소가 바뀌어도 링크와 파일의 기준이 흔들리지 않게 고정한다.
-const ROOT = new URL('./', document.baseURI).href;
-(document.querySelector('base') || document.head.appendChild(document.createElement('base'))).href = ROOT;
+document.documentElement.lang = LANG;
 
 const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
 const media = matchMedia('(prefers-color-scheme: dark)');
@@ -24,7 +23,7 @@ const themeButton = h('button', { class: 'theme', type: 'button' });
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const dark = theme === 'dark';
-  themeButton.setAttribute('aria-label', dark ? '밝게 보기' : '어둡게 보기');
+  themeButton.setAttribute('aria-label', dark ? tr('밝게 보기') : tr('어둡게 보기'));
   themeButton.replaceChildren(icon(dark ? Sun : Moon, 22));
 }
 applyTheme(saved() || (media.matches ? 'dark' : 'light'));
@@ -37,21 +36,22 @@ themeButton.addEventListener('click', () => {
 
 const main = h('main', { class: 'wrap', id: 'main', tabindex: '-1' });
 document.body.append(
-  h('a', { class: 'skip', href: '#main', onclick: (e) => { e.preventDefault(); main.focus(); } }, '본문으로 건너뛰기'),
+  languageHint() || '',
+  h('a', { class: 'skip', href: '#main', onclick: (e) => { e.preventDefault(); main.focus(); } }, tr('본문으로 건너뛰기')),
   h('header', {}, h('div', { class: 'wrap' },
-    h('a', { class: 'logo', href: './' }, mascot('face', 'logo-mascot'), BRAND),
-    h('nav', { 'aria-label': '도구 종류' },
-      Object.entries(CATEGORIES).map(([id, name]) => h('a', { href: `./#cat-${id}` }, name)),
-      h('a', { href: './help/' }, '안내')),
-    themeButton)),
+    h('a', { class: 'logo', href: link('') }, mascot('face', 'logo-mascot'), BRAND),
+    h('nav', { 'aria-label': tr('도구 종류') },
+      Object.entries(CATEGORIES).map(([id, name]) => h('a', { href: link(`#cat-${id}`) }, name)),
+      h('a', { href: link('help/') }, tr('안내'))),
+    h('div', { class: 'head-tools' }, languageSelect(), themeButton))),
   main,
   donateBox(),
   h('footer', {}, h('div', { class: 'wrap' },
-    h('span', {}, `${BRAND} · 파일은 서버로 보내지 않아요.`),
+    h('span', {}, tr('{0} · 파일은 서버로 보내지 않아요.', BRAND)),
     h('span', { class: 'foot-links' },
-      h('a', { href: './help/#help-usage' }, '사용법'),
-      h('a', { href: './help/#help-formats' }, '지원 형식과 제한'),
-      h('a', { href: './help/#help-privacy' }, '개인정보 안내')))),
+      h('a', { href: link('help/#help-usage') }, tr('사용법')),
+      h('a', { href: link('help/#help-formats') }, tr('지원 형식과 제한')),
+      h('a', { href: link('help/#help-privacy') }, tr('개인정보 안내'))))),
 );
 
 let leave = null;
@@ -62,10 +62,10 @@ function fromOldAddress() {
   if (!location.hash.startsWith('#/')) return;
   const [first = '', second] = location.hash.slice(2).split('/');
   const next = first === 'c' ? `#cat-${second}` : first === 'help' ? `help/${second ? `#help-${second}` : ''}` : tools.some((t) => t.id === first) ? `${first}/` : '';
-  history.replaceState(null, '', ROOT + next);
+  history.replaceState(null, '', HOME_URL + next);
 }
 
-const pageOf = (url) => (url.href.startsWith(ROOT) ? url.pathname.slice(new URL(ROOT).pathname.length).replace(/index\.html$/, '').replace(/\/$/, '') : null);
+const pageOf = (url) => (url.href.startsWith(HOME_URL) ? url.pathname.slice(new URL(HOME_URL).pathname.length).replace(/index\.html$/, '').replace(/\/$/, '') : null);
 
 function route() {
   fromOldAddress();
@@ -82,14 +82,14 @@ function route() {
       document.title = `${guides[tool.id].title} | ${BRAND}`;
       leave = toolPage(main, tool);
     } else if (key === 'help') {
-      document.title = HELP.title;
+      document.title = site.help.title;
       main.replaceChildren(helpPage());
     } else {
-      document.title = HOME.title;
+      document.title = site.home.title;
       main.replaceChildren(homePage());
     }
     // 휴대폰의 공유 버튼이 이 주소를 쓴다.
-    document.querySelector('link[rel=canonical]')?.setAttribute('href', SITE + (key === 'home' ? '' : `${key}/`));
+    document.querySelector('link[rel=canonical]')?.setAttribute('href', SITE + prefixOf(LANG) + (key === 'home' ? '' : `${key}/`));
   }
   const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
   if (target) target.scrollIntoView();
@@ -107,8 +107,11 @@ document.addEventListener('click', (e) => {
   route();
 });
 addEventListener('popstate', route);
-document.getElementById('pre')?.remove();
-route();
+fromOldAddress();
+if (!goSavedLanguage()) {
+  document.getElementById('pre')?.remove();
+  route();
+}
 // 올리기 칸 밖에 파일을 떨어뜨려도 브라우저가 파일을 열지 않게 한다.
 for (const type of ['dragover', 'drop']) addEventListener(type, (e) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); });
 window.mascotImages = preloadMascots();
