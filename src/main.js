@@ -11,6 +11,7 @@ import { h, icon, mascot, preloadMascots } from './lib/dom.js';
 import { CATEGORIES, homePage } from './pages/home.js';
 import { helpPage } from './pages/help.js';
 import { toolPage } from './pages/tool.js';
+import { donateBox } from './pages/donate.js';
 
 // 사이트의 뿌리 주소. 주소가 바뀌어도 링크와 파일의 기준이 흔들리지 않게 고정한다.
 const ROOT = new URL('./', document.baseURI).href;
@@ -44,6 +45,7 @@ document.body.append(
       h('a', { href: './help/' }, '안내')),
     themeButton)),
   main,
+  donateBox(),
   h('footer', {}, h('div', { class: 'wrap' },
     h('span', {}, `${BRAND} · 파일은 서버로 보내지 않아요.`),
     h('span', { class: 'foot-links' },

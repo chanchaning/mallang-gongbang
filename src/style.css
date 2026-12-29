@@ -185,6 +185,14 @@ legend{margin-bottom:6px}
 .guide h2:not(:first-child){margin-top:var(--s3)}
 .guide p,.guide li{color:var(--text-sub)}
 
+.donate-wrap{margin-top:var(--s6)}
+.donate{flex-direction:row;align-items:center;justify-content:center;gap:var(--s6)}
+.donate p{color:var(--text-sub)}
+.donate .donate-by{margin-top:var(--s2);color:var(--text);font-weight:700}
+.donate figure{flex:none;text-align:center;font-size:14px;color:var(--text-sub)}
+.donate img{display:block}
+.donate figure img{width:180px;height:180px;margin:0 auto 6px;border-radius:var(--r-m)}
+
 @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
   .wrap{padding:0 16px}
@@ -198,6 +206,7 @@ legend{margin-bottom:6px}
   .grid{grid-template-columns:minmax(0,1fr)}
   .card{flex-direction:row;align-items:center;padding:var(--s4)}
   .box{padding:var(--s4)}
+  .donate{flex-direction:column;text-align:center;gap:var(--s3)}
   .pages{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}.bar.ind i{animation:none}.page-thumb{transition:none}}
