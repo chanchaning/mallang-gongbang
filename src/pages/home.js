@@ -5,7 +5,7 @@ import { h, icon, mascot } from '../lib/dom.js';
 
 export const CATEGORIES = { gif: 'GIF', image: '이미지', video: '동영상', audio: '음성', pdf: 'PDF' };
 
-const ICONS = { film: L.Film, images: L.Images, 'wand-sparkles': L.WandSparkles, 'minimize-2': L.Minimize2, 'file-video': L.FileVideoCamera, scaling: L.Scaling, crop: L.Crop, 'arrow-right-left': L.ArrowRightLeft, scissors: L.Scissors, music: L.Music, link: L.Link, 'volume-2': L.Volume2, files: L.Files, split: L.Split, 'layout-grid': L.LayoutGrid, 'file-image': L.FileImage, 'image-down': L.ImageDown };
+const ICONS = { film: L.Film, images: L.Images, 'wand-sparkles': L.WandSparkles, eraser: L.Eraser, 'minimize-2': L.Minimize2, 'file-video': L.FileVideoCamera, scaling: L.Scaling, crop: L.Crop, 'arrow-right-left': L.ArrowRightLeft, scissors: L.Scissors, music: L.Music, link: L.Link, 'volume-2': L.Volume2, files: L.Files, split: L.Split, 'layout-grid': L.LayoutGrid, 'file-image': L.FileImage, 'image-down': L.ImageDown };
 
 export function searchTools(query) {
   const q = query.trim().toLowerCase();

@@ -5,7 +5,7 @@ import './tokens.css';
 import './style.css';
 import tools from './tools.json';
 import { BRAND } from './config.js';
-import { h, icon, mascot } from './lib/dom.js';
+import { h, icon, mascot, preloadMascots } from './lib/dom.js';
 import { CATEGORIES, homePage } from './pages/home.js';
 import { helpPage } from './pages/help.js';
 import { toolPage } from './pages/tool.js';
@@ -32,7 +32,7 @@ const main = h('main', { class: 'wrap', id: 'main', tabindex: '-1' });
 document.body.append(
   h('a', { class: 'skip', href: '#main', onclick: (e) => { e.preventDefault(); main.focus(); } }, '본문으로 건너뛰기'),
   h('header', {}, h('div', { class: 'wrap' },
-    h('a', { class: 'logo', href: '#/' }, mascot('idle', 'logo-mascot'), BRAND),
+    h('a', { class: 'logo', href: '#/' }, mascot('face', 'logo-mascot'), BRAND),
     h('nav', { 'aria-label': '도구 종류' },
       Object.entries(CATEGORIES).map(([id, name]) => h('a', { href: `#/c/${id}` }, name)),
       h('a', { href: '#/help' }, '안내')),
@@ -78,3 +78,4 @@ addEventListener('hashchange', route);
 route();
 // 올리기 칸 밖에 파일을 떨어뜨려도 브라우저가 파일을 열지 않게 한다.
 for (const type of ['dragover', 'drop']) addEventListener(type, (e) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); });
+window.mascotImages = preloadMascots();

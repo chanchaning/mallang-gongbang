@@ -34,7 +34,7 @@ for (const name of packages) {
   out += '\n';
 }
 out += `${'='.repeat(70)}\nPDF.js 에 딸린 CMap 과 표준 글꼴의 라이선스는 pdfjs/cmaps/LICENSE, pdfjs/standard_fonts/LICENSE_* 에 있다.\n`;
-out += '마스코트 그림과 화면 문구는 이 프로젝트에서 직접 만들었다.\n';
+out += '화면 문구는 이 프로젝트에서 직접 만들었고, 마스코트 그림은 운영자가 만들어 넣었다.\n';
 writeFileSync('public/licenses/NOTICES.txt', out, 'utf8');
 // GPL 전문
 const gpl = 'licenses-src/GPL-2.0.txt';

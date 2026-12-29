@@ -9,13 +9,15 @@ const HANDLES = { nw: '왼쪽 위', n: '위', ne: '오른쪽 위', e: '오른쪽
  * media 요소 위에 올리는 자르기 상자. 좌표는 원본 px.
  * even: 동영상처럼 짝수 크기만 가능한 경우.
  */
-export function cropBox({ media, width: W, height: H, ratios, even = false, onchange }) {
+export function cropBox({ media, width: W, height: H, ratios, even = false, onchange, start, label = '자르기 영역' }) {
   const min = even ? 2 : 1;
   let ratio = 0;
   const rect = { x: 0, y: 0, w: 0, h: 0 };
-  const box = h('div', { class: 'crop-box', tabindex: '0', role: 'group', 'aria-label': '자르기 영역. 방향키로 옮겨요' },
+  const box = h('div', { class: 'crop-box', tabindex: '0', role: 'group', 'aria-label': `${label}. 방향키로 옮겨요` },
     Object.entries(HANDLES).map(([k, name]) => h('div', { class: `crop-handle ${k}`, 'data-h': k, tabindex: '0', role: 'button', 'aria-label': `${name} 손잡이. 방향키로 크기를 바꿔요` })));
   const stage = h('div', { class: 'stage' }, media, h('div', { class: 'crop-layer' }, box));
+  /** 상자를 표시만 하고 움직이지 못하게 한다. */
+  const still = (on) => { stage.classList.toggle('still', on); stage.lastChild.inert = on; };
   // 화면 요소의 높이 제한과 상관없이 상자 위치가 맞도록 원본 비율을 그대로 쓴다.
   stage.style.aspectRatio = `${W} / ${H}`;
   stage.style.width = `min(100%, ${Math.round((420 * W) / H)}px)`;
@@ -112,10 +114,11 @@ export function cropBox({ media, width: W, height: H, ratios, even = false, onch
     if (k) resize({ ...rect }, k, ...d); else move({ ...rect }, ...d);
   });
 
-  center();
+  if (start) { set(start.x, start.y, start.w, start.h); stage.classList.add('logo-pick'); } else center();
   return {
     stage,
-    controls: h('div', { class: 'crop-controls' }, ratioField.el, h('div', { class: 'grid2' }, fields.x.el, fields.y.el, fields.w.el, fields.h.el)),
+    still,
+    controls: h('div', { class: 'crop-controls' }, ratios.length > 1 ? ratioField.el : null, h('div', { class: 'grid2' }, fields.x.el, fields.y.el, fields.w.el, fields.h.el)),
     rect: () => ({ ...rect }),
     valid: () => Object.values(fields).every((f) => f.valid()),
   };

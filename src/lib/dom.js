@@ -23,12 +23,13 @@ export function icon(node, size = 24) {
   return svg;
 }
 
-/** 우리가 그린 고정 SVG 만 넣는다. */
 export function mascot(name, cls = 'mascot') {
-  const span = h('span', { class: cls, 'data-mascot': name });
-  span.innerHTML = MASCOTS[name];
-  return span;
+  const [src, alt] = MASCOTS[name];
+  return h('span', { class: cls, 'data-mascot': name }, h('img', { src, alt, width: 480, height: 480, draggable: 'false' }));
 }
 
 let uid = 0;
 export const nextId = () => `id${++uid}`;
+
+/** 표정이 바뀔 때 빈칸이 보이지 않고, 인터넷이 끊겨도 나오도록 미리 받아 둔다. */
+export const preloadMascots = () => Object.values(MASCOTS).map(([src]) => { const img = new Image(); img.src = src; return img; });

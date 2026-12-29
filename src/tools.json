@@ -80,6 +80,16 @@
   "action": "형식 바꾸기"
  },
  {
+  "id": "logo-eraser",
+  "category": "image",
+  "name": "재미나이 로고 지우기",
+  "desc": "내가 만든 AI 이미지의 반짝이 로고 지우기",
+  "keywords": "제미나이 gemini 나노바나나 워터마크 로고 제거 AI 사진",
+  "icon": "eraser",
+  "accept": "PNG, JPG, WebP",
+  "action": "로고 지우기"
+ },
+ {
   "id": "video-trim",
   "category": "video",
   "name": "동영상 구간 자르기",

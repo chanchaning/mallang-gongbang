@@ -1,11 +1,18 @@
 // 이름과 마스코트는 임시다. 바꿀 때 이 파일(과 index.html 의 title)만 고친다.
-import idle from './mascot/mascot-idle.svg?raw';
-import working from './mascot/mascot-working.svg?raw';
-import done from './mascot/mascot-done.svg?raw';
-import error from './mascot/mascot-error.svg?raw';
+import idle from './mascot/mascot-idle.webp';
+import working from './mascot/mascot-working.webp';
+import done from './mascot/mascot-done.webp';
+import error from './mascot/mascot-error.webp';
+import face from './mascot/mascot-face.webp';
 
 export const BRAND = '말랑공방';
 export const SUFFIX = '말랑';
 export const SLOGAN = '파일 손질, 말랑하게';
 export const MAX_BYTES = 200 * 1024 * 1024;
-export const MASCOTS = { idle, working, done, error };
+export const MASCOTS = {
+  idle: [idle, '손을 흔드는 새싹 친구'],
+  working: [working, '톱니바퀴를 돌리며 일하는 새싹 친구'],
+  done: [done, '기뻐하는 새싹 친구'],
+  error: [error, '속상한 새싹 친구'],
+  face: [face, ''],
+};
