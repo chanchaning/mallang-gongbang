@@ -1,4 +1,7 @@
+import seo from './scripts/seo.mjs';
+
 export default {
+  plugins: [seo()],
   base: './',
   optimizeDeps: { exclude: ['@ffmpeg/ffmpeg'] },
   worker: { format: 'es' },

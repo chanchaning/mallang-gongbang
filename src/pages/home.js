@@ -13,7 +13,7 @@ export function searchTools(query) {
   return tools.filter((t) => [t.name, t.desc, t.keywords, CATEGORIES[t.category]].join(' ').toLowerCase().includes(q));
 }
 
-const card = (t) => h('a', { class: 'card', href: `#/${t.id}` },
+const card = (t) => h('a', { class: 'card', href: `./${t.id}/` },
   h('span', { class: 'card-icon' }, icon(ICONS[t.icon])),
   h('span', { class: 'card-text' }, h('h3', {}, t.name), h('p', {}, t.desc)));
 

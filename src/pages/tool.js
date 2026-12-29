@@ -1,5 +1,6 @@
 import tools from '../tools.json';
 import specs from '../tools/index.js';
+import { guideSection } from './guide.js';
 import { BRAND, SUFFIX } from '../config.js';
 import { h, mascot } from '../lib/dom.js';
 import { AppError, Cancelled, MSG, isMemoryError } from '../lib/errors.js';
@@ -35,9 +36,9 @@ export function toolPage(main, tool) {
   const stage = h('div', { class: 'tool-stage' });
   const siblings = tools.filter((t) => t.category === tool.category);
   main.replaceChildren(
-    h('nav', { class: 'sub', 'aria-label': `${tool.category} 도구` }, siblings.map((t) => h('a', { href: `#/${t.id}`, class: t.id === tool.id ? 'on' : null, 'aria-current': t.id === tool.id ? 'page' : null }, t.name))),
+    h('nav', { class: 'sub', 'aria-label': `${tool.category} 도구` }, siblings.map((t) => h('a', { href: `./${t.id}/`, class: t.id === tool.id ? 'on' : null, 'aria-current': t.id === tool.id ? 'page' : null }, t.name))),
     h('div', { class: 'title' }, h('h1', {}, tool.name), h('p', {}, spec.desc || tool.desc)),
-    stage, picker);
+    stage, guideSection(h, tool), picker);
   main.querySelector('.sub .on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
   function reset() {

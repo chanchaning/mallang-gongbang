@@ -180,6 +180,11 @@ legend{margin-bottom:6px}
 .help thead th:first-child{width:22%}
 .chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:var(--r-pill);border:2px solid var(--control-line);font-weight:600}
 
+.guide{margin-top:var(--s6)}
+.guide ol{padding-left:20px}
+.guide h2:not(:first-child){margin-top:var(--s3)}
+.guide p,.guide li{color:var(--text-sub)}
+
 @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
   .wrap{padding:0 16px}

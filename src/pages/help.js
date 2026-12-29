@@ -1,7 +1,7 @@
 import { h } from '../lib/dom.js';
 
 export function helpPage() {
-  const chip = (id, name) => h('a', { class: 'chip', href: `#/help/${id}` }, name);
+  const chip = (id, name) => h('a', { class: 'chip', href: `./help/#help-${id}` }, name);
   const section = (id, title, ...body) => h('section', { class: 'box', id: `help-${id}` }, h('h2', {}, title), ...body);
   const rows = [
     ['GIF', 'GIF, MP4, WebM, MOV, PNG, JPG, WebP', 'GIF, MP4'],
