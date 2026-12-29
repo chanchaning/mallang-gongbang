@@ -8,4 +8,4 @@ export const donateBox = () => h('section', { class: 'wrap donate-wrap', 'aria-l
     h('h2', {}, '사용이 맘에 드셨다면 후원해주세요!'),
     h('p', {}, '더 많은 기능을 만들어드릴게요.'),
     h('p', { class: 'donate-by' }, '개발자 찬찬잉')),
-  h('figure', {}, h('img', { src: qr, alt: '카카오페이 후원 QR 코드', width: 540, height: 540, loading: 'lazy' }), h('figcaption', {}, '카카오톡이나 카카오페이로 찍어 주세요'))));
+  h('figure', {}, h('img', { src: qr, alt: '카카오페이 후원 QR 코드', width: 540, height: 540, loading: 'lazy' }))));

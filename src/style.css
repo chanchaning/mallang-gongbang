@@ -189,9 +189,9 @@ legend{margin-bottom:6px}
 .donate{flex-direction:row;align-items:center;justify-content:center;gap:var(--s6)}
 .donate p{color:var(--text-sub)}
 .donate .donate-by{margin-top:var(--s2);color:var(--text);font-weight:700}
-.donate figure{flex:none;text-align:center;font-size:14px;color:var(--text-sub)}
+.donate figure{flex:none}
 .donate img{display:block}
-.donate figure img{width:180px;height:180px;margin:0 auto 6px;border-radius:var(--r-m)}
+.donate figure img{width:180px;height:180px;margin:0 auto;border-radius:var(--r-m)}
 
 @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
