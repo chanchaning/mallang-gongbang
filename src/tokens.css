@@ -30,6 +30,7 @@
   --font-body: 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
   --r-s: 10px; --r-m: 16px; --r-l: 24px; --r-pill: 999px;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%236E5E60' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 5 7 9.5 11.5 5'/%3E%3C/svg%3E");
   --shadow: 0 4px 0 rgba(120,84,40,.10);
 }
 :root[data-theme='dark']{
@@ -60,5 +61,6 @@
   --audio-ink: #DCCDFB;
   --pdf-bg: #473D20;
   --pdf-ink: #FFE592;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23CDBFCB' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 5 7 9.5 11.5 5'/%3E%3C/svg%3E");
   --shadow: 0 4px 0 rgba(0,0,0,.28);
 }
