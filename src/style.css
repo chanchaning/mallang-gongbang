@@ -190,6 +190,10 @@ legend{margin-bottom:6px}
 .donate p{color:var(--text-sub)}
 .donate .donate-by{margin-top:var(--s2);color:var(--text);font-weight:700}
 .donate figure{flex:none}
+.donate-pay{display:none;margin-top:var(--s3)}
+@media(pointer:coarse){.donate-pay{display:inline-flex}}
+.contact{margin-top:var(--s3)}
+.contact-panel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:var(--s2)}
 .donate img{display:block}
 .donate figure img{width:180px;height:180px;margin:0 auto;border-radius:var(--r-m)}
 
@@ -207,6 +211,8 @@ legend{margin-bottom:6px}
   .card{flex-direction:row;align-items:center;padding:var(--s4)}
   .box{padding:var(--s4)}
   .donate{flex-direction:column;text-align:center;gap:var(--s3)}
+  .contact-panel{justify-content:center}
+  .contact-panel strong{width:100%}
   .pages{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}.bar.ind i{animation:none}.page-thumb{transition:none}}
